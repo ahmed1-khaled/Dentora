@@ -1,0 +1,9 @@
+DENTORA BITEWING — BEST MODEL
+
+1) The model file is best.pt in this folder's root.
+2) Read README_AR.md before integrating.
+3) Validation metrics and full confidence sweep: evaluation\validation_report.json
+4) Evaluation script: tools\evaluate_full_image_validation.py
+5) Do not replace the two-class production model without reviewing integration: this checkpoint detects Caries only.
+
+Best documented development-validation F1: 79.21% (not clinical accuracy).

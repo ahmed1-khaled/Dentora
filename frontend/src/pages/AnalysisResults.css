@@ -1,0 +1,276 @@
+.analysis-status {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #e1f5ec;
+  color: #168b65;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 25px;
+}
+
+.analysis-status h3 {
+  margin: 0 0 5px;
+}
+
+.analysis-status p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.analysis-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.analysis-info div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.analysis-info span {
+  display: block;
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.analysis-info strong {
+  color: #173b53;
+}
+
+.xray-result-card,
+.findings-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.xray-result-card h2,
+.findings-section h2 {
+  color: #173b53;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.xray-placeholder {
+  min-height: 250px;
+  background: #eaf2f5;
+  border: 2px dashed #b8cbd3;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #168b87;
+  gap: 12px;
+}
+
+.xray-placeholder p {
+  color: #667;
+}
+
+.findings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.finding-card {
+  border: 1px solid #e5ecef;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.finding-header {
+  display: flex;
+  justify-content: space-between;
+  color: #d58a32;
+  align-items: center;
+}
+
+.finding-card h3 {
+  color: #173b53;
+  margin: 18px 0 10px;
+}
+
+.finding-card p {
+  color: #777;
+  font-size: 14px;
+}
+
+.confidence-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: #173b53;
+  font-size: 14px;
+}
+
+.confidence-bar {
+  height: 8px;
+  background: #eaf2f5;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.confidence-bar div {
+  height: 100%;
+  background: #168b87;
+  border-radius: 10px;
+}
+
+.analysis-note {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff7e8;
+  color: #94651e;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.analysis-note p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.download-result-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #168b87;
+  color: white;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: not-allowed;
+}
+
+.download-result-button:disabled {
+  opacity: 0.7;
+}
+
+.download-result-button.enabled:not(:disabled) {
+  cursor: pointer;
+}
+
+.analysis-status.pending {
+  background: #fff7e8;
+  color: #b4690e;
+}
+
+.analysis-status.failed {
+  background: #fdecec;
+  color: #b42318;
+}
+
+.xray-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.xray-card-header h2 {
+  margin-bottom: 0;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.view-toggle button {
+  padding: 8px 14px;
+  border: 1px solid #d5e0e5;
+  background: #f7fbfc;
+  color: #173b53;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.view-toggle button.active {
+  background: #168b87;
+  color: white;
+  border-color: #168b87;
+}
+
+.xray-image-frame {
+  background: #0f172a;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.xray-image-frame img {
+  max-width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.finding-header.status-normal {
+  color: #168b65;
+}
+
+.finding-header.status-previous-treatment {
+  color: #2563eb;
+}
+
+.report-notes-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5e0e5;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.notes-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.save-notes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #173b53;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.notes-saved {
+  color: #168b65;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .analysis-info,
+  .findings-grid {
+    grid-template-columns: 1fr;
+  }
+}

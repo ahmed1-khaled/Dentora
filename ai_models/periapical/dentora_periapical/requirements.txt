@@ -1,0 +1,8 @@
+# Tested with Python 3.13. Install PyTorch first (CPU or CUDA build) from https://pytorch.org
+# (tested: torch 2.7.1). Keep ultralytics pinned: the weights were produced with this version.
+ultralytics==8.4.21
+opencv-python>=4.10
+numpy>=2.0
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9

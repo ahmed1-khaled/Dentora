@@ -1,0 +1,154 @@
+{
+  "model": "Dentora periapical (IOPA) instance segmentation",
+  "version": "2.0.0",
+  "system": "ensemble of 2 models (E1 + E7), merged by class-wise mask NMS",
+  "task": "segment",
+  "framework": "ultralytics 8.4.21, torch 2.7.1+cu118",
+  "imgsz": 640,
+  "preprocessing": "gray",
+  "class_names": {
+    "0": "Caries",
+    "1": "Lesion_Periapical",
+    "2": "Restoration"
+  },
+  "models": [
+    {
+      "name": "E1",
+      "weights": "weights/best.pt",
+      "architecture": "yolo11s-seg",
+      "init": "COCO-pretrained yolo11s-seg",
+      "source_experiment": "E1_gray_y11s_640",
+      "weights_sha256": "0922a85a3dc6cc6f5b023ba06e25a05f6e71efd7a24bbcd6acfac1d39fe4edcd"
+    },
+    {
+      "name": "E7",
+      "weights": "weights/best_e7.pt",
+      "architecture": "yolov8s-seg",
+      "init": "teammate's Dentora panoramic YOLOv8s detector (trained on MOPG-7 panoramic X-rays); 94% of parameters transferred, segmentation head trained from scratch",
+      "source_experiment": "E7_gray_y8s_640_mopg7init",
+      "epochs_run": 80,
+      "weights_sha256": "594be7c1dee01d707851025571a4e09f100a34285eac08750db64bf307d6dc2a"
+    }
+  ],
+  "nms_iou": 0.7,
+  "merge": {
+    "method": "per class: sort by confidence, drop a detection whose mask IoU with an already kept detection is >= mask_iou",
+    "mask_iou": 0.5
+  },
+  "conf_thresholds": {
+    "0": 0.125,
+    "1": 0.25,
+    "2": 0.4
+  },
+  "conf_threshold_selection": "recall-first, chosen on the VALIDATION split before the test split was used: per class the highest threshold reaching region recall >= 0.70 (instance IoU >= 0.3); if unreachable, the threshold with the highest recall among those with precision >= 0.20",
+  "system_selection": "12 candidates compared on validation (E1, E7, E1+E7, each with/without flip-TTA and with/without the E8 tiled caries specialist); highest mean F1@IoU0.3 wins",
+  "validation_metrics_selected": {
+    "system": "E1+E7",
+    "cost": 2,
+    "thr_Caries": 0.125,
+    "thr_Lesion_Periapical": 0.25,
+    "thr_Restoration": 0.4,
+    "Caries_R@0.5": 0.5,
+    "Caries_P@0.5": 0.241,
+    "Caries_F1@0.5": 0.325,
+    "Lesion_Periapical_R@0.5": 0.699,
+    "Lesion_Periapical_P@0.5": 0.683,
+    "Lesion_Periapical_F1@0.5": 0.691,
+    "Restoration_R@0.5": 0.925,
+    "Restoration_P@0.5": 0.823,
+    "Restoration_F1@0.5": 0.871,
+    "Caries_R@0.3": 0.558,
+    "Caries_P@0.3": 0.269,
+    "Caries_F1@0.3": 0.362,
+    "Lesion_Periapical_R@0.3": 0.732,
+    "Lesion_Periapical_P@0.3": 0.714,
+    "Lesion_Periapical_F1@0.3": 0.723,
+    "Restoration_R@0.3": 0.935,
+    "Restoration_P@0.3": 0.833,
+    "Restoration_F1@0.3": 0.881,
+    "Caries_image_sens": 0.735,
+    "Caries_image_spec": 0.65,
+    "Lesion_Periapical_image_sens": 0.814,
+    "Lesion_Periapical_image_spec": 0.725,
+    "score_meanF1@0.3": 0.6553
+  },
+  "test_metrics": {
+    "note": "held-out test split (102 unique X-rays), evaluated once. R/P/F1@0.5 = instance mask IoU >= 0.5 (outline matches); @0.3 = IoU >= 0.3 (region flagged); image_sens/spec = per-X-ray 'class present' detection",
+    "Caries_R@0.5": 0.571,
+    "Caries_P@0.5": 0.278,
+    "Caries_F1@0.5": 0.374,
+    "Lesion_Periapical_R@0.5": 0.571,
+    "Lesion_Periapical_P@0.5": 0.571,
+    "Lesion_Periapical_F1@0.5": 0.571,
+    "Restoration_R@0.5": 0.882,
+    "Restoration_P@0.5": 0.831,
+    "Restoration_F1@0.5": 0.856,
+    "Caries_R@0.3": 0.661,
+    "Caries_P@0.3": 0.322,
+    "Caries_F1@0.3": 0.433,
+    "Lesion_Periapical_R@0.3": 0.635,
+    "Lesion_Periapical_P@0.3": 0.635,
+    "Lesion_Periapical_F1@0.3": 0.635,
+    "Restoration_R@0.3": 0.896,
+    "Restoration_P@0.3": 0.844,
+    "Restoration_F1@0.3": 0.87,
+    "Caries_image_sens": 0.829,
+    "Caries_image_spec": 0.608,
+    "Lesion_Periapical_image_sens": 0.807,
+    "Lesion_Periapical_image_spec": 0.63,
+    "score_meanF1@0.3": 0.646
+  },
+  "inter_annotator_agreement": {
+    "Caries": {
+      "gt_instances": 231.0,
+      "F1": 0.658,
+      "matched_mean_IoU": 0.7676,
+      "matched_mean_Dice": 0.8643,
+      "pixel_Dice_global": 0.7455
+    },
+    "Lesion_Periapical": {
+      "gt_instances": 597.0,
+      "F1": 0.8174,
+      "matched_mean_IoU": 0.7428,
+      "matched_mean_Dice": 0.8483,
+      "pixel_Dice_global": 0.7758
+    },
+    "Restoration": {
+      "gt_instances": 763.0,
+      "F1": 0.9069,
+      "matched_mean_IoU": 0.8686,
+      "matched_mean_Dice": 0.9271,
+      "pixel_Dice_global": 0.898
+    },
+    "mean (macro)": {
+      "gt_instances": 1591.0,
+      "F1": 0.7941,
+      "matched_mean_IoU": 0.793,
+      "matched_mean_Dice": 0.8799,
+      "pixel_Dice_global": 0.8064
+    }
+  },
+  "data": {
+    "raw_files": 916,
+    "unique_radiographs": 666,
+    "split_images": {
+      "train": 642,
+      "val": 137,
+      "test": 137
+    },
+    "split_unique_radiographs": {
+      "train": 464,
+      "val": 100,
+      "test": 102
+    }
+  },
+  "intended_use": "Decision support (screening aid) for qualified dental professionals reviewing periapical radiographs. Not a diagnostic device.",
+  "limitations": [
+    "Single public dataset (666 unique radiographs), two acquisition systems; unknown performance on other sensors.",
+    "Labels from individual annotators with substantial disagreement, especially for caries.",
+    "Small test set (~100 unique radiographs): per-class metrics carry wide uncertainty.",
+    "No clinical validation.",
+    "v2 thresholds favour recall: about 2 of 3 caries marks are false alarms and about 4 of 10 caries-free X-rays get a caries alert (test set)."
+  ],
+  "created": "2026-12-08"
+}

@@ -1,0 +1,325 @@
+.patients-page {
+  min-height: 100vh;
+  background: #eaf2f5;
+}
+
+.patients-header {
+  background: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.patients-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #173b53;
+  font-size: 23px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.patients-header .back-dashboard {
+  color: #168b87;
+  text-decoration: none;
+}
+
+.patients-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 25px;
+}
+
+.patients-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.patients-title h1 {
+  color: #173b53;
+  margin-bottom: 8px;
+}
+
+.patients-title p {
+  color: #718096;
+}
+
+.add-patient {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #168b87;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.patients-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.patients-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.patients-table-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.patients-table-card h2 {
+  color: #173b53;
+  margin-bottom: 25px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.patients-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.patients-table-card th {
+  color: #718096;
+  font-size: 14px;
+  padding: 15px;
+  background: #f7fbfc;
+}
+
+.patients-table-card td {
+  padding: 17px 15px;
+  color: #173b53;
+  border-bottom: 1px solid #eaf0f2;
+}
+
+.patient-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.patient-avatar {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e1f4f0;
+  color: #168b87;
+  border-radius: 50%;
+}
+
+.patient-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.patient-actions button {
+  border: none;
+  background: none;
+  color: #168b87;
+  cursor: pointer;
+}
+
+.no-patients {
+  text-align: center;
+  padding: 30px !important;
+  color: #718096 !important;
+}
+
+.patients-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.patients-top h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.patients-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eaf2f5;
+  padding: 10px 15px;
+  border-radius: 8px;
+  width: 260px;
+  color: #718096;
+}
+
+.patients-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+}
+
+.upload-button {
+  border: none;
+  cursor: pointer;
+}
+
+.upload-button.small {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.patient-actions .delete-btn {
+  color: #b42318;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-card {
+  background: white;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.modal-header h3 {
+  color: #173b53;
+}
+
+.modal-header button {
+  background: none;
+  border: none;
+  color: #718096;
+  cursor: pointer;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-form label {
+  color: #173b53;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.modal-form input {
+  padding: 11px 12px;
+  border: 1px solid #d5e0e5;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.modal-submit {
+  background: #168b87;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.patient-detail-meta {
+  background: #f7fbfc;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  display: grid;
+  gap: 6px;
+  color: #173b53;
+  font-size: 14px;
+}
+
+.patient-xrays-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.patient-xrays-header h4 {
+  color: #173b53;
+}
+
+.patient-xray-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.patient-xray-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #f7fbfc;
+  border: 1px solid #e5ecef;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #173b53;
+  font-size: 13px;
+}
+
+.muted {
+  color: #718096;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .patients-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}

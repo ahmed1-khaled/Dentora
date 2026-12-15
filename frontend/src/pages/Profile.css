@@ -1,0 +1,175 @@
+.profile-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.profile-card,
+.profile-form,
+.password-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.profile-card {
+  text-align: center;
+  height: fit-content;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  background: #eaf2f5;
+  color: #168b87;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 20px;
+}
+
+.profile-card h2 {
+  color: #173b53;
+  margin-bottom: 8px;
+}
+
+.profile-card p {
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.profile-badge {
+  display: inline-block;
+  background: #e1f5ec;
+  color: #168b65;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.profile-form h2 {
+  color: #173b53;
+  margin-bottom: 25px;
+}
+
+.profile-field {
+  margin-bottom: 20px;
+}
+
+.profile-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #173b53;
+  font-weight: 600;
+}
+
+.profile-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f5f8fa;
+  border: 1px solid #e0e8ec;
+  padding: 12px;
+  border-radius: 8px;
+  color: #168b87;
+}
+
+.profile-input input,
+.profile-input select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #444;
+}
+
+.save-profile-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px;
+  background: #168b87;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.save-profile-button:hover {
+  background: #11716e;
+}
+
+.password-card {
+  grid-column: 1 / -1;
+}
+
+.password-card .password-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #173b53;
+}
+
+.password-card p {
+  color: #777;
+  margin: 12px 0;
+}
+
+.password-card .change-pw-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #173b53;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.password-card .cancel-pw-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #eaf2f5;
+  color: #173b53;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  margin-top: 12px;
+}
+
+.pw-form input {
+  padding: 11px 12px;
+  border: 1px solid #d5e0e5;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.pw-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@media (max-width: 800px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+  }
+
+  .password-card {
+    grid-column: auto;
+  }
+}

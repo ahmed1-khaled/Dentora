@@ -1,0 +1,177 @@
+{
+  "model": "D:\\Work\\Dentora\\New folder (2)\\Dentora_Bitewing_Version_3\\models\\experimental\\caries_auto_optimized\\best.pt",
+  "images": 110,
+  "imgsz": 640,
+  "tile_fraction": 0.6,
+  "grid": 2,
+  "tiles_per_image": 4,
+  "augment": false,
+  "nms_iou": 0.02,
+  "ground_truth_boxes": 492,
+  "predictions_before_confidence_filter": 2211,
+  "confidence_metrics": {
+    "0.1": {
+      "tp": 429,
+      "fp": 221,
+      "fn": 63,
+      "precision": 0.66,
+      "recall": 0.8719512195121951,
+      "f1": 0.7513134851138354,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 650
+    },
+    "0.11": {
+      "tp": 425,
+      "fp": 207,
+      "fn": 67,
+      "precision": 0.6724683544303798,
+      "recall": 0.8638211382113821,
+      "f1": 0.7562277580071175,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 632
+    },
+    "0.12": {
+      "tp": 421,
+      "fp": 193,
+      "fn": 71,
+      "precision": 0.6856677524429967,
+      "recall": 0.8556910569105691,
+      "f1": 0.7613019891500904,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 614
+    },
+    "0.13": {
+      "tp": 416,
+      "fp": 168,
+      "fn": 76,
+      "precision": 0.7123287671232876,
+      "recall": 0.8455284552845529,
+      "f1": 0.7732342007434945,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 584
+    },
+    "0.14": {
+      "tp": 413,
+      "fp": 156,
+      "fn": 79,
+      "precision": 0.7258347978910369,
+      "recall": 0.8394308943089431,
+      "f1": 0.7785108388312911,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 569
+    },
+    "0.15": {
+      "tp": 407,
+      "fp": 140,
+      "fn": 85,
+      "precision": 0.7440585009140768,
+      "recall": 0.8272357723577236,
+      "f1": 0.7834456207892204,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 547
+    },
+    "0.16": {
+      "tp": 404,
+      "fp": 128,
+      "fn": 88,
+      "precision": 0.7593984962406015,
+      "recall": 0.8211382113821138,
+      "f1": 0.7890624999999999,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 532
+    },
+    "0.17": {
+      "tp": 402,
+      "fp": 121,
+      "fn": 90,
+      "precision": 0.768642447418738,
+      "recall": 0.8170731707317073,
+      "f1": 0.7921182266009851,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 523
+    },
+    "0.18": {
+      "tp": 398,
+      "fp": 118,
+      "fn": 94,
+      "precision": 0.7713178294573644,
+      "recall": 0.8089430894308943,
+      "f1": 0.7896825396825397,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 516
+    },
+    "0.19": {
+      "tp": 389,
+      "fp": 116,
+      "fn": 103,
+      "precision": 0.7702970297029703,
+      "recall": 0.790650406504065,
+      "f1": 0.7803410230692076,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 505
+    },
+    "0.2": {
+      "tp": 382,
+      "fp": 113,
+      "fn": 110,
+      "precision": 0.7717171717171717,
+      "recall": 0.7764227642276422,
+      "f1": 0.7740628166160081,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 495
+    },
+    "0.21": {
+      "tp": 377,
+      "fp": 109,
+      "fn": 115,
+      "precision": 0.7757201646090535,
+      "recall": 0.766260162601626,
+      "f1": 0.770961145194274,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 486
+    },
+    "0.22": {
+      "tp": 367,
+      "fp": 105,
+      "fn": 125,
+      "precision": 0.777542372881356,
+      "recall": 0.7459349593495935,
+      "f1": 0.7614107883817427,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 472
+    },
+    "0.23": {
+      "tp": 361,
+      "fp": 101,
+      "fn": 131,
+      "precision": 0.7813852813852814,
+      "recall": 0.733739837398374,
+      "f1": 0.7568134171907757,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 462
+    },
+    "0.24": {
+      "tp": 358,
+      "fp": 94,
+      "fn": 134,
+      "precision": 0.7920353982300885,
+      "recall": 0.7276422764227642,
+      "f1": 0.7584745762711864,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 452
+    },
+    "0.25": {
+      "tp": 357,
+      "fp": 85,
+      "fn": 135,
+      "precision": 0.8076923076923077,
+      "recall": 0.725609756097561,
+      "f1": 0.7644539614561028,
+      "ground_truth_total": 492,
+      "predictions_at_confidence": 442
+    }
+  },
+  "best_validation_f1_threshold": 0.17,
+  "selection_note": "Threshold chosen on Roboflow validation only; do not tune against D1.",
+  "matching": "Centroid-in-box greedy matching with complete FP/FN accounting on original full images."
+}

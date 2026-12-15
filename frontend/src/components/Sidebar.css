@@ -1,0 +1,102 @@
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background-color: #173b53;
+  color: white;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Logo */
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.sidebar-logo h2 {
+  font-size: 23px;
+  margin: 0;
+}
+
+/* Doctor Information */
+
+.doctor-info {
+  text-align: center;
+  padding: 20px 10px;
+  margin-bottom: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.doctor-avatar {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background-color: #168b87;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-info h3 {
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.doctor-info p {
+  color: #b9d0da;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Sidebar Menu */
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  color: #dce8ed;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+  background-color: #168b87;
+  color: white;
+}
+
+/* Logout */
+
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 13px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.sidebar-logout:hover {
+  background-color: #168b87;
+}

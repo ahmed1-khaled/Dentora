@@ -1,0 +1,59 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.auth-error,
+.page-alert.error {
+  background: #fdecec;
+  color: #b42318;
+  border: 1px solid #f7c5c2;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.page-alert.success {
+  background: #e1f5ec;
+  color: #168b65;
+  border: 1px solid #b3e5d0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-pill.status-completed {
+  background: #e1f5ec;
+  color: #168b65;
+}
+
+.status-pill.status-pending {
+  background: #fff7e8;
+  color: #b4690e;
+}
+
+.status-pill.status-failed {
+  background: #fdecec;
+  color: #b42318;
+}

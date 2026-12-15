@@ -1,0 +1,169 @@
+.upload-page {
+  min-height: 100vh;
+  background: #eaf2f5;
+}
+
+.upload-header {
+  background: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.upload-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #173b53;
+  font-size: 23px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #168b87;
+  text-decoration: none;
+}
+
+.upload-container {
+  max-width: 750px;
+  margin: 45px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.upload-container h1 {
+  color: #173b53;
+  margin-bottom: 10px;
+}
+
+.upload-container > p {
+  color: #718096;
+  margin-bottom: 30px;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-form > label {
+  color: #173b53;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.upload-form input[type="text"],
+.upload-form select {
+  padding: 13px;
+  border: 1px solid #d5e0e5;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  font-size: 15px;
+}
+
+.drop-area {
+  border: 2px dashed #a8c7cc;
+  background: #f7fbfc;
+  border-radius: 12px;
+  padding: 35px 15px;
+  text-align: center;
+  color: #168b87;
+}
+
+.drop-area h3 {
+  color: #173b53;
+  margin: 15px 0 8px;
+}
+
+.drop-area p {
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.choose-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #173b53;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.xray-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin: 20px auto;
+  border-radius: 8px;
+}
+
+.analyze-button {
+  margin-top: 25px;
+  background: #168b87;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.analyze-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.patient-mode-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.patient-mode-tabs button {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #d5e0e5;
+  background: #f7fbfc;
+  color: #173b53;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.patient-mode-tabs button.active {
+  background: #173b53;
+  color: white;
+  border-color: #173b53;
+}
+
+.patient-mode-tabs button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.analyze-button:hover {
+  background: #11736f;
+}
+
+@media (max-width: 600px) {
+  .upload-container {
+    margin: 20px;
+    padding: 22px;
+  }
+}
