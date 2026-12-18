@@ -556,7 +556,7 @@ Avoid including patient-identifiable data or real radiographs in issues and pull
 
 No `LICENSE` file is currently included in this repository. Until a licence is added by the appropriate project contributors, do not assume the source code, trained weights, or datasets are released under a permissive open-source licence.
 
-Dentora was developed as a collaborative project. Public contribution history includes [Ahmed Khaled](https://github.com/ahmed1-khaled) and [Ahmed-Mohsen-101](https://github.com/Ahmed-Mohsen-101).
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the project contributor list and the separate attribution of AI model authorship.
 
 ---
 
