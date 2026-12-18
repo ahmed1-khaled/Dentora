@@ -69,3 +69,9 @@ python -m pip install -r requirements.txt
 لا تستبدل `models/final/best.pt` الخاص بالإنتاج بهذا الملف قبل مراجعة التكامل؛ موديل التسليم هنا **Caries-only**، بينما موديل الإنتاج الأصلي ثنائي الفئة ويتوقع Caries وEnamel. يلزم تحديث الكود الذي يقرأ أسماء الفئات والمخرجات قبل أي استبدال.
 
 هذا النموذج Research / Decision-Support prototype فقط. كل نتيجة مشتبه بها تحتاج مراجعة طبيب أسنان، ولا يُستخدم لاتخاذ تشخيص مستقل.
+
+## Notebook التقييم ومقارنة V3 وV5
+
+- [Bitewing validation-analysis notebook](https://github.com/ahmed1-khaled/dentora-bitewing/blob/main/notebooks/bitewing-validation-analysis.ipynb) — يعيد رسم المقارنة من ملف JSON المحفوظ، ولا يعيد تدريب الأوزان.
+- [V3/V5 threshold comparison chart](https://raw.githubusercontent.com/ahmed1-khaled/dentora-bitewing/main/assets/bitewing-threshold-comparison.svg)
+- [Full-image validation evaluator](https://github.com/ahmed1-khaled/Dentora/blob/main/ai_models/bitewing/tools/evaluate_full_image_validation.py)
