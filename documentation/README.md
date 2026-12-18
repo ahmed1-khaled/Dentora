@@ -315,7 +315,6 @@ The backend exposes REST endpoints grouped around these application capabilities
 
 | Area | Main route group | Purpose |
 |---|---|---|
-| Health | GET /api/health | Application status |
 | Authentication | /api/auth | Registration and login |
 | Doctor profile | /api/doctors/me | Read and update the current clinician profile |
 | Patients | /api/patients | Create, search, view, update, and delete patient records |
@@ -323,7 +322,7 @@ The backend exposes REST endpoints grouped around these application capabilities
 | Reports | /api/reports | Retrieve reports and update clinician notes |
 | Dashboard | /api/dashboard/stats | Clinician-specific summary statistics |
 
-Protected application operations use authenticated clinician context. The interactive OpenAPI/Swagger reference is available at /docs when the backend is running locally.
+Protected application operations use the authenticated clinician context. Route definitions and request schemas are maintained in the backend source.
 
 ## 9. Repository structure
 
@@ -381,11 +380,9 @@ Review the local environment configuration before starting the API. Use a unique
 Start the API from the backend directory:
 
 ~~~bash
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+uvicorn app.main:app --reload --port 8000
 ~~~
 
-- Health endpoint: http://127.0.0.1:8000/api/health
-- Interactive API docs: http://127.0.0.1:8000/docs
 
 ### Frontend
 
