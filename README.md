@@ -8,7 +8,7 @@ Dentora brings clinician accounts, patient records, dental-radiograph uploads, A
 
 ![Dentora system architecture](docs/images/dentora-system-overview.svg)
 
-**Project credit:** Dentora is a collaborative team project. GitHub-visible code contributions include [Ahmed Khaled](https://github.com/ahmed1-khaled) and [Ahmed-Mohsen-101](https://github.com/Ahmed-Mohsen-101).
+**Project team:** Dentora is a collaborative team project by [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101).
 
 > [!IMPORTANT]
 > Dentora is a research and decision-support prototype, not a medical device. Its output is not a diagnosis and must not be used alone for screening, treatment planning, or clinical decisions. Every finding and image must be reviewed by a qualified dental professional.
@@ -21,6 +21,7 @@ Dentora brings clinician accounts, patient records, dental-radiograph uploads, A
 - [Application workflow](#application-workflow)
 - [System architecture](#system-architecture)
 - [AI model pipelines](#ai-model-pipelines)
+- [Model notebooks and visual results](#model-notebooks-and-visual-results)
 - [Technology stack](#technology-stack)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
@@ -203,6 +204,50 @@ The Bitewing pipeline is a one-class caries segmenter. The application uses the 
 This is a box-level full-image detection evaluation using centroid-in-box matching, not a mask-IoU segmentation score. The confidence threshold was selected on this same validation set. It is not an independent test or a clinical-accuracy estimate.
 
 Implementation: [Bitewing pipeline in the model registry](backend/app/services/ai_models.py) · [Inference configuration](ai_models/bitewing/inference_config.json).
+
+## Model notebooks and visual results
+
+The project notebooks preserve the data exploration, training experiments, model selection, and evaluation work. The images below are exported from saved notebook outputs; they are not stock illustrations.
+
+| Modality | Notebook | What it contains |
+|---|---|---|
+| Panoramic | [MOPG-7 detection notebook](ai_models/panoramic/Dentora%20Panoramic%20Model/Dentora_MOPG7_v3.ipynb) | Dataset audit, exploratory analysis, augmentation and imbalance experiments, YOLOv8 detection training, test evaluation, confusion matrix, PR curve, and prediction examples |
+| Periapical | [Periapical segmentation notebook](ai_models/periapical/dentora_periapical/notebook/Dentora_Periapical_YOLO_Segmentation.ipynb) | Duplicate/leakage analysis, annotator agreement, preprocessing experiments, E1/E7 ensemble selection, held-out test evaluation, error analysis, and mask galleries |
+| Bitewing | [Bitewing model repository](https://github.com/ahmed1-khaled/dentora-bitewing) | The original training notebook is not currently tracked in the application repository. The model repository provides a report-analysis notebook and the full-image evaluation script. |
+
+### Panoramic — held-out test results
+
+The following saved outputs come from the final YOLOv8s detector evaluated on the notebook's test split.
+
+![Panoramic test metrics](docs/results/panoramic-test-metrics.png)
+
+![Panoramic confusion matrix and precision-recall curve](docs/results/panoramic-test-confusion-pr.png)
+
+**Ground truth vs model predictions on test radiographs**
+
+![Panoramic held-out test prediction examples](docs/results/panoramic-test-predictions.png)
+
+The reported test metrics are precision **0.671**, recall **0.713**, mAP50 **0.684**, and mAP50–95 **0.288**. The test images are from the cited MOPG-7 dataset; the dataset is identified in the dataset references below.
+
+### Periapical — held-out test results
+
+These saved figures are from the final E1 + E7 segmentation ensemble on the held-out Periapical test split (102 unique radiographs / 137 annotation sets).
+
+![Periapical test confusion matrix](docs/results/periapical-test-confusion-matrix.png)
+
+![Periapical test precision-recall curve](docs/results/periapical-test-pr-curve.png)
+
+**Reference annotations vs ensemble segmentation output**
+
+![Periapical test segmentation gallery](docs/results/periapical-test-gallery.png)
+
+At IoU 0.50, the notebook reports AP50 values of **0.305** for Caries, **0.535** for Periapical Lesion, and **0.876** for Restoration (mAP50 **0.572** across the classes). These are held-out test metrics from the cited Periapical dataset and use a different evaluation definition from the IoU 0.30 instance-F1 table above. The example radiographs are de-identified dataset samples; see the Mendeley dataset reference and licence before reuse.
+
+### Bitewing — validation comparison
+
+![Bitewing V3 and V5 validation threshold comparison](https://github.com/ahmed1-khaled/dentora-bitewing/blob/main/assets/bitewing-threshold-comparison.svg)
+
+The chart is derived from the committed V3/V5 full-image validation JSON. It is a development-validation comparison, not an independent clinical test.
 
 ## Technology stack
 
