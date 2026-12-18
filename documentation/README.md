@@ -309,6 +309,35 @@ This is a development/validation result, not an independent external test or cli
 - Dataset diversity, image acquisition differences, label quality, and class imbalance can affect performance.
 - Clinical use requires independent validation and clinician review.
 
+## 7.4 Reproducible notebooks and saved model outputs
+
+The project includes two executed modality-specific notebooks:
+
+| Modality | Notebook | Scope |
+|---|---|---|
+| Panoramic | [Dentora MOPG-7 notebook](../ai_models/panoramic/Dentora%20Panoramic%20Model/Dentora_MOPG7_v3.ipynb) | Data audit, EDA, augmentation and imbalance studies, final YOLOv8s detection, held-out test evaluation, confusion matrix, PR curve, and prediction gallery |
+| Periapical | [Dentora Periapical notebook](../ai_models/periapical/dentora_periapical/notebook/Dentora_Periapical_YOLO_Segmentation.ipynb) | Duplicate/leakage analysis, annotator agreement, preprocessing and model experiments, E1/E7 ensemble selection, held-out test evaluation, error analysis, and segmentation gallery |
+
+The Bitewing component is documented separately in the [Dentora Bitewing model repository](https://github.com/ahmed1-khaled/dentora-bitewing), which includes a notebook for analysing the saved V3/V5 validation report and a reproducible full-image evaluation script. The original Bitewing training notebook is not currently tracked in the main application repository.
+
+### Panoramic held-out test examples
+
+![Panoramic model test metrics](../docs/results/panoramic-test-metrics.png)
+
+![Panoramic confusion matrix and PR curve](../docs/results/panoramic-test-confusion-pr.png)
+
+![Panoramic ground-truth vs prediction examples](../docs/results/panoramic-test-predictions.png)
+
+### Periapical held-out test examples
+
+![Periapical test confusion matrix](../docs/results/periapical-test-confusion-matrix.png)
+
+![Periapical test precision-recall curve](../docs/results/periapical-test-pr-curve.png)
+
+![Periapical reference annotations and model segmentation](../docs/results/periapical-test-gallery.png)
+
+The Periapical gallery is derived from the held-out test portion of the cited Mendeley dataset (CC BY 4.0 as recorded in the project report). The Panoramic visual outputs are from the MOPG-7 notebook and its cited dataset (CC0 1.0 as recorded in the project report). Please review each source dataset's current terms before reusing the images.
+
 ## 8. API overview
 
 The backend exposes REST endpoints grouped around these application capabilities:
@@ -458,7 +487,7 @@ The project documentation records DEPI submission checkpoints (not task start/en
 | Implementation | 16 Oct 2026 | 30 Nov 2026 |
 | Testing, final presentation, and reports | 16 Oct 2026 | 04 Dec 2026 |
 
-The documented workstreams covered project coordination, clinical workflow and requirements, AI model development and evaluation, backend/API/data management, frontend/user experience, and verification/handover. These are collective workstreams and do not imply an individual contribution allocation.
+The collaborative project team includes [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101). The documented workstreams covered project coordination, clinical workflow and requirements, AI model development and evaluation, backend/API/data management, frontend/user experience, and verification/handover.
 
 ## 15. Dataset and reference notes
 
