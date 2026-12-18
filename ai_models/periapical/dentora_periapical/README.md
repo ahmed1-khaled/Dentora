@@ -2,6 +2,10 @@
 
 An AI model that finds and outlines three findings on **periapical (IOPA) dental X-rays**:
 
+**Dentora project team:** [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101).
+
+**Executed experiment notebook:** [Dentora Periapical YOLO Segmentation](notebook/Dentora_Periapical_YOLO_Segmentation.ipynb) — includes dataset/leakage analysis, annotator agreement, preprocessing studies, model selection, held-out test metrics, and prediction galleries.
+
 | id | class | what it is |
 |---|---|---|
 | 0 | **Caries** | tooth decay |
@@ -187,6 +191,18 @@ dentora_periapical/                (this folder)
 * With only 102 test X-rays, each number can be off by about ±0.05–0.08.
 
 ---
+
+### Saved held-out test outputs
+
+These images are exported from the executed notebook's test-evaluation cells.
+
+![Periapical test confusion matrix](../../../docs/results/periapical-test-confusion-matrix.png)
+
+![Periapical test precision-recall curve](../../../docs/results/periapical-test-pr-curve.png)
+
+![Periapical test reference annotations and model masks](../../../docs/results/periapical-test-gallery.png)
+
+The gallery uses de-identified examples from the held-out test split. The underlying Mendeley dataset is cited below; review its CC BY 4.0 terms and attribution requirements before reuse. The examples are qualitative illustrations and do not replace the aggregate test metrics in this README or model card.
 
 ## 5. Are these results good? Yes, compared with published work and with human experts
 
