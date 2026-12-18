@@ -214,3 +214,14 @@ This test requires the actual model dependencies and all three model checkpoints
 - [System architecture, data-flow diagrams, database model, and model evaluation](../documentation/README.md)
 - [Unified AI model registry](app/services/ai_models.py)
 - [Backend API tests](tests/test_api.py)
+
+
+## AI model notebooks and evaluation evidence
+
+The model research and result galleries are documented in the [main Dentora README](../README.md#model-notebooks-and-visual-results).
+
+- [Panoramic MOPG-7 notebook](../ai_models/panoramic/Dentora%20Panoramic%20Model/Dentora_MOPG7_v3.ipynb)
+- [Periapical training and test-evaluation notebook](../ai_models/periapical/dentora_periapical/notebook/Dentora_Periapical_YOLO_Segmentation.ipynb)
+- [Bitewing V3/V5 validation-analysis notebook](https://github.com/ahmed1-khaled/dentora-bitewing/blob/main/notebooks/bitewing-validation-analysis.ipynb)
+
+These notebooks describe the model experiments. They are separate from the API test suite: the standard GitHub Actions backend job uses Mock AI and does not retrain or evaluate the real radiograph models.
