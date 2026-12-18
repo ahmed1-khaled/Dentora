@@ -8,7 +8,6 @@ pip install -r requirements.txt
 cp .env.example .env        # عدّل SECRET_KEY
 uvicorn app.main:app --reload
 ```
-- Swagger: http://localhost:8000/docs  (زرار Authorize بعد ما تعمل register/login)
 - Tests: `pytest`
 
 ## Security model
