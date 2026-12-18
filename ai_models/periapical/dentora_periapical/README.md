@@ -202,7 +202,7 @@ These images are exported from the executed notebook's test-evaluation cells.
 
 ![Periapical test reference annotations and model masks](../../../docs/results/periapical-test-gallery.png)
 
-The gallery uses de-identified examples from the held-out test split. The underlying Mendeley dataset is cited below; review its CC BY 4.0 terms and attribution requirements before reuse. The examples are qualitative illustrations and do not replace the aggregate test metrics in this README or model card.
+The gallery shows selected examples from the held-out test split and displays the dataset's internal sample IDs. The underlying Mendeley dataset is cited below; review its CC BY 4.0 terms and attribution requirements before reuse. These are qualitative illustrations and do not replace the aggregate test metrics in this README or model card.
 
 ## 5. Are these results good? Yes, compared with published work and with human experts
 
