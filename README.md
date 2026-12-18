@@ -91,16 +91,14 @@ cp .env.example .env
 Edit `backend/.env` as needed:
 - Set a strong random `SECRET_KEY`.
 - Set `USE_MOCK_AI=false` and `PRELOAD_MODELS=true` to run the local models in `ai_models/`, or `USE_MOCK_AI=true` for deterministic mock findings without loading PyTorch weights.
-- `DATABASE_URL` defaults to `sqlite:///./dentora.db` (or point to PostgreSQL, e.g. `postgresql+psycopg://user:pass@localhost/dentora`).
+- `DATABASE_URL` defaults to `sqlite:///./dentora.db` (or point to PostgreSQL, e.g. `postgresql+psycopg://user:pass@database-host/dentora`).
 
 Run the API server:
 
 ```bash
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+uvicorn app.main:app --reload --port 8000
 ```
 
-- Health check: `GET http://127.0.0.1:8000/api/health`
-- Interactive Swagger docs: `http://127.0.0.1:8000/docs`
 
 ### 2. Frontend Setup (React + Vite)
 
@@ -110,7 +108,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser. (By default, `frontend/src/services/api.ts` targets `http://localhost:8000`, configurable via `VITE_API_URL`.)
+The Vite development server prints the local frontend address. Configure the frontend API base URL with `VITE_API_URL` when needed.
 
 ---
 
@@ -118,7 +116,6 @@ Open `http://localhost:5173` in your browser. (By default, `frontend/src/service
 
 | Group | Endpoints |
 |---|---|
-| **Health** | `GET /api/health` |
 | **Auth** | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/token` |
 | **Doctor Profile** | `GET /api/doctors/me`, `PUT /api/doctors/me`, `POST /api/doctors/me/change-password` |
 | **Patients** | `GET /api/patients`, `POST /api/patients`, `GET /api/patients/{id}`, `PUT /api/patients/{id}`, `DELETE /api/patients/{id}` |
