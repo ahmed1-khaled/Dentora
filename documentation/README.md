@@ -318,7 +318,7 @@ The project includes two executed modality-specific notebooks:
 | Panoramic | [Dentora MOPG-7 notebook](../ai_models/panoramic/Dentora%20Panoramic%20Model/Dentora_MOPG7_v3.ipynb) | Data audit, EDA, augmentation and imbalance studies, final YOLOv8s detection, held-out test evaluation, confusion matrix, PR curve, and prediction gallery |
 | Periapical | [Dentora Periapical notebook](../ai_models/periapical/dentora_periapical/notebook/Dentora_Periapical_YOLO_Segmentation.ipynb) | Duplicate/leakage analysis, annotator agreement, preprocessing and model experiments, E1/E7 ensemble selection, held-out test evaluation, error analysis, and segmentation gallery |
 
-The Bitewing component is documented separately in the [Dentora Bitewing model repository](https://github.com/ahmed1-khaled/dentora-bitewing), which includes a notebook for analysing the saved V3/V5 validation report and a reproducible full-image evaluation script. The original Bitewing training notebook is not currently tracked in the main application repository.
+The Bitewing component is documented separately in the [Dentora Bitewing model repository](https://github.com/ahmed1-khaled/dentora-bitewing), which includes the [V3/V5 validation-analysis notebook](https://github.com/ahmed1-khaled/dentora-bitewing/blob/main/notebooks/bitewing-validation-analysis.ipynb), a validation comparison chart, and a reproducible full-image evaluation script. The original Bitewing training notebook is not currently tracked in the main application repository.
 
 ### Panoramic held-out test examples
 
