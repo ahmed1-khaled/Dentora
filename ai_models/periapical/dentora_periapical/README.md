@@ -62,20 +62,18 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 # GPU server:              set DENTORA_DEVICE=0  before starting
 # model folder elsewhere:  set DENTORA_MODEL_DIR=/path/to/model
 ```
-Then open `http://localhost:8000/docs` to try the endpoints in the browser.
 
 In your own code, create the model once with the **model folder**: `PeriapicalSegmenter("model")`. (An earlier version took a path to `best.pt` instead.)
 
 ### Endpoints
 | method | path | send | get back |
 |---|---|---|---|
-| GET | `/health` | none | version, models, classes, thresholds |
 | POST | `/predict` | form field `file` (JPG/PNG X-ray) | JSON with all findings and the per-X-ray summary |
 | POST | `/predict?min_conf=0.3` | same | one threshold for all classes instead of the validated ones (higher = fewer false alarms, more misses) |
 | POST | `/predict/overlay` | same | JPEG of the X-ray with the findings drawn on it |
 
 ```bash
-curl -F "file=@xray.jpg" http://localhost:8000/predict
+curl -F "file=@xray.jpg" "${DENTORA_API_URL}/predict"
 ```
 
 ### Response format (`/predict`)
@@ -132,7 +130,7 @@ curl -F "file=@xray.jpg" http://localhost:8000/predict
 
 ```
 dentora_periapical/                (this folder)
-├── main.py                        FastAPI app: /health, /predict, /predict/overlay
+├── main.py                        FastAPI inference service
 ├── requirements.txt               Python dependencies
 ├── README.md                      this file
 ├── dentora_periapical/            inference package
