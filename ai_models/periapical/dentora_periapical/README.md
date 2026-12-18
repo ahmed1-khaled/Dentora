@@ -2,7 +2,7 @@
 
 An AI model that finds and outlines three findings on **periapical (IOPA) dental X-rays**:
 
-**Dentora project team:** [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101).
+**Model author and developer:** [Ahmed Khaled](https://github.com/ahmed1-khaled).
 
 **Executed experiment notebook:** [Dentora Periapical YOLO Segmentation](notebook/Dentora_Periapical_YOLO_Segmentation.ipynb) — includes dataset/leakage analysis, annotator agreement, preprocessing studies, model selection, held-out test metrics, and prediction galleries.
 
@@ -14,7 +14,7 @@ An AI model that finds and outlines three findings on **periapical (IOPA) dental
 
 > ⚠️ **Decision support only.** The model helps a dentist; it doesn't diagnose. Every API response includes a `disclaimer` field, and the app must show it.
 
-**The model:** our best system runs **two networks together** and merges their findings. The first is E1 (YOLO11s-seg). The second is E7 (YOLOv8s-seg, which started from our teammate's panoramic-X-ray model). Both weight files are part of the one model, and both are required.
+**The model:** The model runs **two networks together** and merges its findings. The first is E1 (YOLO11s-seg). The second is E7 (YOLOv8s-seg, which started from Ahmed Khaled's Dentora panoramic-X-ray model). Both weight files are part of the one model, and both are required.
 
 ---
 
@@ -36,7 +36,7 @@ Don't pick a single `.pt` file. The model is **one system made of two weight fil
 model/
 ├── model_card.json      ← read first; it tells the code which files to load, the thresholds and the merge rule
 ├── weights/best.pt      ← network 1 (E1)
-└── weights/best_e7.pt   ← network 2 (E7, started from the teammate's panoramic model)
+└── weights/best_e7.pt   ← network 2 (E7, started from Ahmed Khaled's panoramic model)
 ```
 
 * **Running `main.py` as is:** nothing to do. It loads both at startup.
@@ -52,8 +52,8 @@ model/
 Each X-ray type has its own upload slot in the frontend and its own model. This package is **only the Periapical model**:
 ```
 Frontend upload slot      →  model
-Panoramic                 →  teammate's panoramic model (separate)
-Bitewing                  →  teammate's bitewing model (separate)
+Panoramic                 →  Ahmed Khaled's panoramic model (separate)
+Bitewing                  →  Ahmed Khaled's Bitewing model (separate)
 Periapical                →  this package  (POST /predict)
 ```
 `best_e7.pt` here is a periapical model, even though it started from the panoramic model. The original panoramic model stays separate in the Panoramic slot. The two don't conflict, and this package's code is named `dentora_periapical`, so it won't clash with the other models' code.
@@ -158,7 +158,7 @@ dentora_periapical/                (this folder)
 2. **Split:** train / validation / test = 464 / 100 / 102 unique X-rays.
 3. **Preprocessing:** every image is converted to 8-bit grayscale (16-bit X-rays are rescaled robustly). The same code runs in training and in this API. Grayscale beat CLAHE contrast enhancement.
 4. **Network 1 (E1):** YOLO11s-seg pretrained on COCO, fine-tuned at 640 px with X-ray-appropriate augmentation (flips, small rotations, brightness, mosaic).
-5. **Network 2 (E7):** YOLOv8s-seg started from our teammate's Dentora panoramic model (YOLOv8s trained on the public MOPG-7 panoramic dataset). 94% of its parameters carried over; it was then trained for 80 epochs on our data. On its own it is weaker than E1, but it finds different things, so combining the two helps.
+5. **Network 2 (E7):** YOLOv8s-seg started from Ahmed Khaled's Dentora panoramic model (YOLOv8s trained on the public MOPG-7 panoramic dataset). 94% of its parameters carried over; it was then trained for 80 epochs on our data. On its own it is weaker than E1, but it finds different things, so combining the two helps.
 6. **Combining:** both networks run on each X-ray, and overlapping findings of the same class are merged (the more confident one wins).
 7. **Thresholds:** chosen per class to favour recall (fewer missed findings).
 8. **Fair selection:** 12 candidate systems were compared **on the validation set only**, using a rule written down in advance. The test set was used **once**, at the end. The code in this folder was checked to reproduce the test numbers exactly.
@@ -259,7 +259,7 @@ The high numbers we found all measure an **easier task** than ours:
 * 916 periapical X-rays with polygon (instance segmentation) labels, YOLO format, 3 classes.
 * Check the licence on the dataset page before any commercial use.
 
-**Teammate's pre-trained model (start point for E7):** Dentora panoramic model, YOLOv8s detection, trained on the MOPG-7 panoramic X-ray dataset (https://data.mendeley.com/datasets/24wytrvtcz/1).
+**Pre-trained starting point for E7:** Dentora panoramic model, YOLOv8s detection, trained on the MOPG-7 panoramic X-ray dataset (https://data.mendeley.com/datasets/24wytrvtcz/1).
 
 ---
 
