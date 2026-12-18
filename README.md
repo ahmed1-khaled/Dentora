@@ -8,7 +8,11 @@ Dentora brings clinician accounts, patient records, dental-radiograph uploads, A
 
 ![Dentora system architecture](docs/images/dentora-system-overview.svg)
 
-**Project team:** Dentora is a collaborative team project by [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101).
+**Project contributors:** Dentora is a collaborative project by [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101).
+
+**AI model authorship:** Research, training, evaluation, and checkpoint ownership for Dentora's AI models are credited solely to [Ahmed Khaled](https://github.com/ahmed1-khaled). Project-level contributor credit is separate from model authorship.
+
+**Contributor details:** [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 > [!IMPORTANT]
 > Dentora is a research and decision-support prototype, not a medical device. Its output is not a diagnosis and must not be used alone for screening, treatment planning, or clinical decisions. Every finding and image must be reviewed by a qualified dental professional.
@@ -157,7 +161,7 @@ The displayed quadrant is approximate image-region localisation. It is not valid
 The Periapical pipeline uses a two-model ensemble. Both checkpoints are required; loading only one checkpoint does not reproduce the documented system.
 
 - **E1:** YOLO11s-seg, initialized from COCO-pretrained weights.
-- **E7:** YOLOv8s-seg, initialized from the team's Dentora panoramic detector and fine-tuned for the Periapical task.
+- **E7:** YOLOv8s-seg, initialized from Ahmed Khaled's Dentora panoramic detector and fine-tuned for the Periapical task.
 - **Preprocessing:** grayscale conversion, including robust scaling for 16-bit images.
 - **Input size:** 640.
 - **Classes:** Caries, Periapical Lesion, Restoration.
