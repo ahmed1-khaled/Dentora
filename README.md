@@ -36,6 +36,10 @@
 
 ---
 
+## Dedicated Bitewing model
+
+The Bitewing caries-segmentation checkpoints, model card, training records, checksum verification, and validation comparison are maintained separately in the [Dentora Bitewing model repository](https://github.com/ahmed1-khaled/dentora-bitewing).
+
 ## Repository Structure
 
 ```text
