@@ -1,7 +1,7 @@
 # DENTORA BITEWING — BEST MODEL HANDOFF
 **Release date:** 9 December 2026
 
-**فريق Dentora:** [Ahmed Khaled](https://github.com/ahmed1-khaled)، **Abdelrahman**، و[Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101)
+**تطوير وتدريب وتقييم نموذج Bitewing وملكية الـcheckpoints:** [Ahmed Khaled](https://github.com/ahmed1-khaled)
 
 ## ابدأ من هنا
 - ملف الموديل الأساسي موجود مباشرة في جذر المجلد باسم **`best.pt`**.
