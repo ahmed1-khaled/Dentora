@@ -44,6 +44,7 @@ jobs:
         env:
           USE_MOCK_AI: "true"
           AI_SERVICE_KEY: "ci-test-key"
+          SECRET_KEY: "ci-only-secret-key-for-automated-tests-2026"
         run: python -m pytest tests/test_api.py -q
 
   frontend-checks:
