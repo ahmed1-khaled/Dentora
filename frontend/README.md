@@ -211,3 +211,12 @@ The frontend is checked together with the backend API test job on relevant sourc
 - [Main Dentora README](../README.md)
 - [Report HTML generation utility](src/utils/reportDownload.ts)
 - [Shared API client](src/services/api.ts)
+
+
+## Model notebooks and result examples
+
+The frontend displays the findings and annotated images returned by the modality-specific AI pipelines. The underlying experiments and actual test-set result figures are documented in the [main Dentora README](../README.md#model-notebooks-and-visual-results).
+
+- [Panoramic model notebook](../ai_models/panoramic/Dentora%20Panoramic%20Model/Dentora_MOPG7_v3.ipynb)
+- [Periapical model notebook](../ai_models/periapical/dentora_periapical/notebook/Dentora_Periapical_YOLO_Segmentation.ipynb)
+- [Bitewing validation-analysis notebook](https://github.com/ahmed1-khaled/dentora-bitewing/blob/main/notebooks/bitewing-validation-analysis.ipynb)
