@@ -144,7 +144,7 @@ dentora_periapical/                (this folder)
 │   └── inference.py               PeriapicalSegmenter: runs both networks, merges, predict() -> JSON, render() -> overlay
 ├── model/
 │   ├── weights/best.pt            network 1: E1 (YOLO11s-seg)
-│   ├── weights/best_e7.pt         network 2: E7 (YOLOv8s-seg, started from the teammate's panoramic model)
+│   ├── weights/best_e7.pt         network 2: E7 (YOLOv8s-seg, started from Ahmed Khaled's panoramic model)
 │   └── model_card.json            settings: both networks, merge rule, thresholds, test metrics, weight hashes
 └── notebook/
     └── Dentora_Periapical_YOLO_Segmentation.ipynb   training & evaluation of E1 (executed, with outputs)
