@@ -487,7 +487,7 @@ The project documentation records DEPI submission checkpoints (not task start/en
 | Implementation | 16 Oct 2026 | 30 Nov 2026 |
 | Testing, final presentation, and reports | 16 Oct 2026 | 04 Dec 2026 |
 
-The collaborative project team includes [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101). The documented workstreams covered project coordination, clinical workflow and requirements, AI model development and evaluation, backend/API/data management, frontend/user experience, and verification/handover.
+The collaborative project team includes [Ahmed Khaled](https://github.com/ahmed1-khaled), **Abdelrahman**, and [Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101). The documented project-level workstreams covered project coordination, clinical workflow and requirements, backend/API/data management, frontend/user experience, and verification/handover. **AI model research, training, evaluation, and checkpoint ownership are credited solely to [Ahmed Khaled](https://github.com/ahmed1-khaled).**
 
 ## 15. Dataset and reference notes
 
