@@ -213,7 +213,7 @@ The project notebooks preserve the data exploration, training experiments, model
 |---|---|---|
 | Panoramic | [MOPG-7 detection notebook](ai_models/panoramic/Dentora%20Panoramic%20Model/Dentora_MOPG7_v3.ipynb) | Dataset audit, exploratory analysis, augmentation and imbalance experiments, YOLOv8 detection training, test evaluation, confusion matrix, PR curve, and prediction examples |
 | Periapical | [Periapical segmentation notebook](ai_models/periapical/dentora_periapical/notebook/Dentora_Periapical_YOLO_Segmentation.ipynb) | Duplicate/leakage analysis, annotator agreement, preprocessing experiments, E1/E7 ensemble selection, held-out test evaluation, error analysis, and mask galleries |
-| Bitewing | [Bitewing model repository](https://github.com/ahmed1-khaled/dentora-bitewing) | The original training notebook is not currently tracked in the application repository. The model repository provides a report-analysis notebook and the full-image evaluation script. |
+| Bitewing | [Bitewing V3/V5 validation-analysis notebook](https://github.com/ahmed1-khaled/dentora-bitewing/blob/main/notebooks/bitewing-validation-analysis.ipynb) | The original training notebook is not currently tracked in the application repository. The model repository provides a report-analysis notebook and the full-image evaluation script. |
 
 ### Panoramic — held-out test results
 
@@ -245,7 +245,7 @@ At IoU 0.50, the notebook reports AP50 values of **0.305** for Caries, **0.535**
 
 ### Bitewing — validation comparison
 
-![Bitewing V3 and V5 validation threshold comparison](https://github.com/ahmed1-khaled/dentora-bitewing/blob/main/assets/bitewing-threshold-comparison.svg)
+![Bitewing V3 and V5 validation threshold comparison](https://raw.githubusercontent.com/ahmed1-khaled/dentora-bitewing/main/assets/bitewing-threshold-comparison.svg)
 
 The chart is derived from the committed V3/V5 full-image validation JSON. It is a development-validation comparison, not an independent clinical test.
 
