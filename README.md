@@ -241,7 +241,7 @@ These saved figures are from the final E1 + E7 segmentation ensemble on the held
 
 ![Periapical test segmentation gallery](docs/results/periapical-test-gallery.png)
 
-At IoU 0.50, the notebook reports AP50 values of **0.305** for Caries, **0.535** for Periapical Lesion, and **0.876** for Restoration (mAP50 **0.572** across the classes). These are held-out test metrics from the cited Periapical dataset and use a different evaluation definition from the IoU 0.30 instance-F1 table above. The example radiographs are de-identified dataset samples; see the Mendeley dataset reference and licence before reuse.
+At IoU 0.50, the notebook reports AP50 values of **0.305** for Caries, **0.535** for Periapical Lesion, and **0.876** for Restoration (mAP50 **0.572** across the classes). These are held-out test metrics from the cited Periapical dataset and use a different evaluation definition from the IoU 0.30 instance-F1 table above. The gallery shows selected examples from the public test split with the dataset's sample IDs; it is a qualitative visualisation, not a substitute for aggregate test metrics. See the Mendeley dataset reference and licence before reuse.
 
 ### Bitewing — validation comparison
 
