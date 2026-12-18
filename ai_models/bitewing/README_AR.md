@@ -1,6 +1,8 @@
 # DENTORA BITEWING — BEST MODEL HANDOFF
 **Release date:** 9 December 2026
 
+**فريق Dentora:** [Ahmed Khaled](https://github.com/ahmed1-khaled)، **Abdelrahman**، و[Ahmed Mohsen](https://github.com/Ahmed-Mohsen-101)
+
 ## ابدأ من هنا
 - ملف الموديل الأساسي موجود مباشرة في جذر المجلد باسم **`best.pt`**.
 - بعد فك ضغط الحزمة، المسار هو: `DENTORA_BITEWING_BEST_MODEL_2026-12-09/best.pt`.
