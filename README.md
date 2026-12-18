@@ -260,6 +260,12 @@ Dentora/
 └── docs/images/
 ~~~
 
+## Detailed developer documentation
+
+- [Backend guide](backend/README.md) — API modules, runtime modes, configuration, data model, security, and backend tests.
+- [Frontend guide](frontend/README.md) — React pages, authentication flow, API client, upload/review behaviour, and frontend checks.
+- [Technical documentation](documentation/README.md) — system architecture, data-flow diagrams, database design, modality evaluation, and project scope.
+
 ## Getting started
 
 ### Prerequisites
