@@ -112,16 +112,9 @@ The Vite development server prints the local frontend address. Configure the fro
 
 ---
 
-## Core API Endpoints
+## Technical documentation
 
-| Group | Endpoints |
-|---|---|
-| **Auth** | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/token` |
-| **Doctor Profile** | `GET /api/doctors/me`, `PUT /api/doctors/me`, `POST /api/doctors/me/change-password` |
-| **Patients** | `GET /api/patients`, `POST /api/patients`, `GET /api/patients/{id}`, `PUT /api/patients/{id}`, `DELETE /api/patients/{id}` |
-| **X-rays & AI** | `POST /api/xrays`, `GET /api/xrays`, `GET /api/xrays/{id}`, `GET /api/xrays/{id}/image`, `GET /api/xrays/{id}/annotated`, `DELETE /api/xrays/{id}`, `POST /api/xrays/{id}/results` |
-| **Reports** | `GET /api/reports`, `GET /api/reports/{id}`, `PATCH /api/reports/{id}` |
-| **Dashboard** | `GET /api/dashboard/stats` |
+For the detailed API route groups, data model, system diagrams, and model evaluation notes, see the [technical documentation](documentation/README.md).
 
 ---
 
